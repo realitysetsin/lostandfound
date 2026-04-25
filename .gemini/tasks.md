@@ -9,8 +9,8 @@
 ## Phase 2: AI Service Development (Python/FastAPI)
 - [x] Setup FastAPI boilerplate in `/ai-service`.
 - [x] Integrate local Vision Model for attribute extraction (Brand, Model, Color, Size).
-- [ ] Integrate local LLM/Embedding model for semantic search matching.
-- [/] Create API endpoints for `/analyze` (image) and `/match` (query). (Partially done: /analyze integrated)
+- [x] Integrate local LLM/Embedding model for semantic search matching (Sentence-Transformers).
+- [x] Create API endpoints for `/analyze` (image), `/embed` (text), and `/match` (query).
 
 ## Phase 3: Backend Core (Node.js/TypeScript)
 - [ ] Setup Express server in `/backend`.

@@ -1,21 +1,28 @@
 from fastapi import FastAPI, UploadFile, File
 from pydantic import BaseModel
-from typing import List, Optional
+from typing import List, Optional, Dict
 from vision_model import VisionAssistant
+from search_model import SearchAssistant
 
 app = FastAPI(title="Lost & Found AI Service")
 
-# Initialize vision model on startup
+# Initialize models on startup
 vision = VisionAssistant()
+search = SearchAssistant()
 
 class SearchQuery(BaseModel):
     query: str
+    item_embeddings: Optional[List[List[float]]] = None # List of vectors to compare against
+
+class EmbeddingRequest(BaseModel):
+    text: str
 
 class ItemMetadata(BaseModel):
     brand: Optional[str] = None
     model: Optional[str] = None
     color: Optional[str] = None
     size: Optional[str] = None
+    description: Optional[str] = None
 
 @app.get("/health")
 async def health_check():
@@ -27,10 +34,26 @@ async def analyze_image(file: UploadFile = File(...)):
     metadata = vision.analyze_item(image_bytes)
     return ItemMetadata(**metadata)
 
+@app.post("/embed")
+async def embed_text(request: EmbeddingRequest):
+    embedding = search.get_embedding(request.text)
+    return {"embedding": embedding.tolist()}
+
 @app.post("/match")
-async def match_items(search: SearchQuery):
-    # TODO: Integrate LLM/Embedding model in next step
-    return {"query": search.query, "matches": []}
+async def match_items(request: SearchQuery):
+    query_embedding = search.get_embedding(request.query)
+    
+    if not request.item_embeddings:
+        return {"query_embedding": query_embedding.tolist(), "matches": []}
+    
+    # Convert list of lists back to tensor for similarity calculation
+    item_embeddings_tensor = torch.tensor(request.item_embeddings).to(search.device)
+    scores = search.calculate_similarity(query_embedding, item_embeddings_tensor)
+    
+    return {
+        "query_embedding": query_embedding.tolist(),
+        "scores": scores
+    }
 
 if __name__ == "__main__":
     import uvicorn

@@ -29,4 +29,6 @@ This project is a local-first, AI-driven application designed to simplify the id
 ## Key Files
 - `requirements.md`: Product Requirements Document.
 - `.gemini/tasks.md`: Active task tracking and implementation progress.
+- `.gemini/architecture.md`: Documentation about all architecture decisions, a description of all tools and libraries used in this project.
+- `.gemini/lessons.md`: A supplement to this document to record lessons from AI-assisted workflows.
 - `docker-compose.yml`: Local infrastructure orchestration.

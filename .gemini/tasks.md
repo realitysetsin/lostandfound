@@ -2,9 +2,9 @@
 
 ## Phase 1: Infrastructure & Environment Setup
 - [x] Initialize monorepo structure: `/backend`, `/frontend`, `/ai-service`, `/data/images`.
-- [ ] Configure `docker-compose.yml` for MongoDB and AI Service.
-- [ ] Setup host-mapped volume for image storage (`./data/images`).
-- [ ] Initialize TypeScript/Node.js configurations for backend and frontend.
+- [x] Configure `docker-compose.yml` for MongoDB and AI Service.
+- [x] Setup host-mapped volume for image storage (`./data/images`).
+- [x] Initialize TypeScript/Node.js configurations for backend and frontend.
 
 ## Phase 2: AI Service Development (Python/FastAPI)
 - [ ] Setup FastAPI boilerplate in `/ai-service`.

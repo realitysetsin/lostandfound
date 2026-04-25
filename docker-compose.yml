@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: lostandfound-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - lostandfound-network
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: lostandfound-ai
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/images:/app/data/images
+    environment:
+      - PORT=8000
+      - MONGO_URI=mongodb://mongodb:27017/lostandfound
+    depends_on:
+      - mongodb
+    networks:
+      - lostandfound-network
+
+networks:
+  lostandfound-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

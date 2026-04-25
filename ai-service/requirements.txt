@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+python-multipart
+# Add vision/llm libraries in Phase 2

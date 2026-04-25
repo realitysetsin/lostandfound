@@ -1,0 +1,32 @@
+# Implementation Tasks: School Lost & Found Assistant
+
+## Phase 1: Infrastructure & Environment Setup
+- [x] Initialize monorepo structure: `/backend`, `/frontend`, `/ai-service`, `/data/images`.
+- [ ] Configure `docker-compose.yml` for MongoDB and AI Service.
+- [ ] Setup host-mapped volume for image storage (`./data/images`).
+- [ ] Initialize TypeScript/Node.js configurations for backend and frontend.
+
+## Phase 2: AI Service Development (Python/FastAPI)
+- [ ] Setup FastAPI boilerplate in `/ai-service`.
+- [ ] Integrate local Vision Model for attribute extraction (Brand, Model, Color, Size).
+- [ ] Integrate local LLM/Embedding model for semantic search matching.
+- [ ] Create API endpoints for `/analyze` (image) and `/match` (query).
+
+## Phase 3: Backend Core (Node.js/TypeScript)
+- [ ] Setup Express server in `/backend`.
+- [ ] Implement image upload endpoint using `multer` or similar, saving to mapped volume.
+- [ ] Define MongoDB schema for `FoundItem` (metadata + image path).
+- [ ] Implement service layer to call AI service after upload.
+- [ ] Implement semantic search endpoint that delegates to AI service.
+
+## Phase 4: Frontend Development (React/Tailwind)
+- [ ] Setup React application with Tailwind CSS in `/frontend`.
+- [ ] Create "Google-esque" Home Page.
+- [ ] Build "Add Item" page with drag-and-drop upload and preview.
+- [ ] Build "Lost" search page with minimalist query input and result gallery.
+- [ ] Integrate frontend with backend API.
+
+## Phase 5: Integration & Validation
+- [ ] Verify end-to-end flow: Upload -> AI Analysis -> Search Retrieval.
+- [ ] Ensure local persistence of images and data across container restarts.
+- [ ] Performance testing of local inference response times.

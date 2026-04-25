@@ -1,4 +1,9 @@
 fastapi
 uvicorn
 python-multipart
-# Add vision/llm libraries in Phase 2
+torch
+transformers
+einops
+pillow
+# For M-series optimization
+accelerate

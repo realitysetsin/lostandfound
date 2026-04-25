@@ -5,14 +5,14 @@ This project is a local-first, AI-driven application designed to simplify the id
 
 ### Core Objectives
 - **Local-First:** All processing (Vision, LLM, Database) occurs locally with no external cloud dependencies.
-- **Automated Classification:** Uses a local vision model to extract attributes (Brand, Model, Color, Size).
+- **Automated Classification:** Uses **Florence-2-base** (0.2B) for high-efficiency image attribute extraction (Brand, Model, Color) on M-series hardware.
 - **Semantic Search:** Enables "Google-esque" minimalist search using natural language (e.g., "liquid container" matching "water bottle").
 
 ## Technical Architecture
 - **Monorepo Structure:**
     - `/backend`: Node.js/Express with TypeScript.
     - `/frontend`: React/Vite with TypeScript and Tailwind CSS v4.
-    - `/ai-service`: Python FastAPI for local Vision and LLM inference.
+    - `/ai-service`: Python FastAPI for local Vision (Florence-2) and LLM inference.
 - **Database:** MongoDB (Containerized).
 - **Storage:** Host-mapped volumes for images at `./data/images`.
 
@@ -21,26 +21,15 @@ This project is a local-first, AI-driven application designed to simplify the id
 ```bash
 docker-compose up -d
 ```
-### 2. Backend
-```bash
-cd backend
-npm install
-npm run dev
-```
-### 3. Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
+*Note: First run will download Florence-2 weights (~500MB).*
 
 ## Development Conventions
 - **TypeScript:** Use strict typing and interfaces for data models.
 - **Tailwind v4:** No separate config file; use `@import "tailwindcss";` in CSS.
-- **Local AI:** Ensure models are loaded within the `ai-service` container; avoid external API calls.
+- **Local AI:** Optimized for Apple Silicon (MPS). Florence-2 handled via `transformers`.
 - **Surgical Updates:** Focus changes on specific features; maintain monorepo isolation.
 
 ## Key Files
 - `requirements.md`: Product Requirements Document.
-- `.gemini/tasks.md`: Active task tracking (Phase 1 Complete).
+- `.gemini/tasks.md`: Active task tracking (Phase 2 in progress).
 - `docker-compose.yml`: Orchestration for MongoDB and AI Service.

@@ -7,10 +7,10 @@
 - [x] Initialize TypeScript/Node.js configurations for backend and frontend.
 
 ## Phase 2: AI Service Development (Python/FastAPI)
-- [ ] Setup FastAPI boilerplate in `/ai-service`.
-- [ ] Integrate local Vision Model for attribute extraction (Brand, Model, Color, Size).
+- [x] Setup FastAPI boilerplate in `/ai-service`.
+- [x] Integrate local Vision Model for attribute extraction (Brand, Model, Color, Size).
 - [ ] Integrate local LLM/Embedding model for semantic search matching.
-- [ ] Create API endpoints for `/analyze` (image) and `/match` (query).
+- [/] Create API endpoints for `/analyze` (image) and `/match` (query). (Partially done: /analyze integrated)
 
 ## Phase 3: Backend Core (Node.js/TypeScript)
 - [ ] Setup Express server in `/backend`.

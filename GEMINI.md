@@ -9,26 +9,38 @@ This project is a local-first, AI-driven application designed to simplify the id
 - **Semantic Search:** Enables "Google-esque" minimalist search using natural language (e.g., "liquid container" matching "water bottle").
 
 ## Technical Architecture
-- **Frontend/Backend:** Node.js with TypeScript.
-- **AI Service:** Containerized Python service (FastAPI) for Vision and LLM inference.
-- **Database:** MongoDB running in a container.
-- **Image Storage:** Host-mapped Docker volumes (`./data/images`).
+- **Monorepo Structure:**
+    - `/backend`: Node.js/Express with TypeScript.
+    - `/frontend`: React/Vite with TypeScript and Tailwind CSS v4.
+    - `/ai-service`: Python FastAPI for local Vision and LLM inference.
+- **Database:** MongoDB (Containerized).
+- **Storage:** Host-mapped volumes for images at `./data/images`.
 
 ## Building and Running
-[TODO: Commands will be updated as the environment is set up]
-- **Environment:** `docker-compose up` (once configured)
-- **Backend:** `npm run dev` in `/backend`
-- **Frontend:** `npm run dev` in `/frontend`
-- **AI Service:** `python main.py` in `/ai-service`
+### 1. Infrastructure (Database & AI Service)
+```bash
+docker-compose up -d
+```
+### 2. Backend
+```bash
+cd backend
+npm install
+npm run dev
+```
+### 3. Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
 ## Development Conventions
 - **TypeScript:** Use strict typing and interfaces for data models.
-- **Surgical Updates:** Focus changes on specific features/files; avoid broad refactoring unless necessary.
-- **Validation:** Always verify local inference performance and volume persistence.
+- **Tailwind v4:** No separate config file; use `@import "tailwindcss";` in CSS.
+- **Local AI:** Ensure models are loaded within the `ai-service` container; avoid external API calls.
+- **Surgical Updates:** Focus changes on specific features; maintain monorepo isolation.
 
 ## Key Files
 - `requirements.md`: Product Requirements Document.
-- `.gemini/tasks.md`: Active task tracking and implementation progress.
-- `.gemini/architecture.md`: Documentation about all architecture decisions, a description of all tools and libraries used in this project.
-- `.gemini/lessons.md`: A supplement to this document to record lessons from AI-assisted workflows.
-- `docker-compose.yml`: Local infrastructure orchestration.
+- `.gemini/tasks.md`: Active task tracking (Phase 1 Complete).
+- `docker-compose.yml`: Orchestration for MongoDB and AI Service.

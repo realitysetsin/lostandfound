@@ -55,24 +55,30 @@ const Lost = () => {
   return (
     <div className="max-w-6xl mx-auto px-6 py-12">
       {/* Search Header */}
-      <div className="flex flex-col items-center mb-16">
-        <h1 className="text-4xl font-extrabold text-gray-900 mb-8 tracking-tight">What did you lose?</h1>
+      <div className="flex flex-col items-center mb-16 animate-in fade-in slide-in-from-top-4 duration-700">
+        <h1 className="text-4xl font-black text-gray-900 mb-8 tracking-tight">What did you lose?</h1>
         <form onSubmit={handleSearch} className="w-full max-w-2xl relative group">
+          <div className="absolute left-6 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors">
+            <Search size={20} />
+          </div>
           <input
             type="text"
-            placeholder="Search by color, brand, or description (e.g., 'blue metal bottle')"
+            placeholder="Search by color, brand, or description..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full px-8 py-5 rounded-2xl border-2 border-gray-100 bg-white shadow-sm focus:border-blue-300 focus:outline-none focus:ring-4 focus:ring-blue-50 transition-all text-lg group-hover:border-gray-200"
+            className="w-full pl-16 pr-24 py-5 rounded-full border border-gray-100 bg-white shadow-lg shadow-gray-100/50 focus:border-transparent focus:outline-none focus:ring-4 focus:ring-blue-50/50 transition-all text-lg group-hover:shadow-xl group-hover:shadow-gray-200/50"
           />
           <button 
             type="submit"
-            className="absolute right-3 top-3 bg-blue-600 text-white p-3 rounded-xl hover:bg-blue-700 transition-colors"
+            className="absolute right-3 top-2 bottom-2 px-6 bg-gray-900 text-white rounded-full hover:bg-black transition-all font-bold text-sm shadow-sm active:scale-95"
           >
-            {loading ? <Loader2 className="animate-spin" size={24} /> : <Search size={24} />}
+            {loading ? <Loader2 className="animate-spin" size={18} /> : 'Search'}
           </button>
         </form>
-        <p className="mt-4 text-gray-400 text-sm">Semantic Search powered by local AI</p>
+        <div className="mt-6 flex gap-3">
+          <span className="px-3 py-1 bg-gray-50 text-gray-400 text-[10px] font-bold uppercase rounded-full tracking-wider border border-gray-100">AI Powered</span>
+          <span className="px-3 py-1 bg-gray-50 text-gray-400 text-[10px] font-bold uppercase rounded-full tracking-wider border border-gray-100">Local Inference</span>
+        </div>
       </div>
 
       {/* Results Grid */}

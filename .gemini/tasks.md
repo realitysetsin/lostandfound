@@ -20,11 +20,11 @@
 - [x] Implement semantic search endpoint that delegates to AI service.
 
 ## Phase 4: Frontend Development (React/Tailwind)
-- [ ] Setup React application with Tailwind CSS in `/frontend`.
-- [ ] Create "Google-esque" Home Page.
-- [ ] Build "Add Item" page with drag-and-drop upload and preview.
-- [ ] Build "Lost" search page with minimalist query input and result gallery.
-- [ ] Integrate frontend with backend API.
+- [x] Setup React application with Tailwind CSS in `/frontend`.
+- [x] Create "Google-esque" Home Page.
+- [x] Build "Add Item" page with drag-and-drop upload and preview.
+- [x] Build "Lost" search page with minimalist query input and result gallery.
+- [x] Integrate frontend with backend API.
 
 ## Phase 5: Integration & Validation
 - [ ] Verify end-to-end flow: Upload -> AI Analysis -> Search Retrieval.

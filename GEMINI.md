@@ -27,6 +27,18 @@ cd ai-service
 pip install -r requirements.txt
 python main.py
 ```
+### 3. Backend
+```bash
+cd backend
+npm install
+npm run dev
+```
+### 4. Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
 *Note: First run will download model weights (~600MB total).*
 
 ## Development Conventions

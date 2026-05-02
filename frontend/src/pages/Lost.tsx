@@ -5,7 +5,7 @@ import { Search, Info, Tag, Calendar, Loader2 } from 'lucide-react';
 interface Item {
   _id: string;
   brand: string;
-  model: string;
+  itemModel: string;
   color: string;
   description: string;
   imagePath: string;
@@ -107,11 +107,11 @@ const Lost = () => {
                     {item.brand}
                   </span>
                   <span className="px-2 py-1 bg-gray-50 text-gray-500 text-[10px] font-bold uppercase rounded-md tracking-wider">
-                    {item.model}
+                    {item.itemModel}
                   </span>
                 </div>
                 
-                <h3 className="font-bold text-gray-900 mb-2 line-clamp-1 capitalize">{item.color} {item.model}</h3>
+                <h3 className="font-bold text-gray-900 mb-2 line-clamp-1 capitalize">{item.color} {item.itemModel}</h3>
                 <p className="text-gray-500 text-sm line-clamp-2 mb-6 leading-relaxed">
                   {item.description}
                 </p>

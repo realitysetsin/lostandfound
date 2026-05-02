@@ -21,23 +21,30 @@ Built with a hybrid stack of Node.js, Python, and MongoDB, running entirely loca
 ## 🚦 Quick Start
 
 ### Prerequisites
-- Docker & Docker Compose
+- Docker & Docker Compose (for MongoDB)
 - Node.js (v18+)
 - Python (3.11+)
 
-### 1. Setup Infrastructure
+### 1. Start Database
 ```bash
 docker-compose up -d
 ```
 
-### 2. Start Backend
+### 2. Start AI Service (Local Python)
+```bash
+cd ai-service
+pip install -r requirements.txt
+python main.py
+```
+
+### 3. Start Backend
 ```bash
 cd backend
 npm install
 npm run dev
 ```
 
-### 3. Start Frontend
+### 4. Start Frontend
 ```bash
 cd frontend
 npm install

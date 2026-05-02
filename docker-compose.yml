@@ -11,23 +11,6 @@ services:
     networks:
       - lostandfound-network
 
-  ai-service:
-    build:
-      context: ./ai-service
-      dockerfile: Dockerfile
-    container_name: lostandfound-ai
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./data/images:/app/data/images
-    environment:
-      - PORT=8000
-      - MONGO_URI=mongodb://mongodb:27017/lostandfound
-    depends_on:
-      - mongodb
-    networks:
-      - lostandfound-network
-
 networks:
   lostandfound-network:
     driver: bridge

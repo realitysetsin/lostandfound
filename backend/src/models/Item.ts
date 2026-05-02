@@ -2,7 +2,7 @@ import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IItem extends Document {
   brand: string;
-  model: string;
+  itemModel: string;
   color: string;
   description: string;
   imagePath: string;
@@ -12,7 +12,7 @@ export interface IItem extends Document {
 
 const ItemSchema: Schema = new Schema({
   brand: { type: String, default: 'Unknown' },
-  model: { type: String, default: 'Unknown' },
+  itemModel: { type: String, default: 'Unknown' },
   color: { type: String, default: 'Unknown' },
   description: { type: String, default: '' },
   imagePath: { type: String, required: true },

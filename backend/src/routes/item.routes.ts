@@ -39,7 +39,7 @@ router.post('/upload', upload.single('image'), async (req: Request, res: Respons
     // 3. Save to MongoDB
     const newItem = new Item({
       brand: metadata.brand,
-      model: metadata.model,
+      itemModel: metadata.model,
       color: metadata.color,
       description: metadata.description || description,
       imagePath: relativePath,

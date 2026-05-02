@@ -12,14 +12,20 @@ This project is a local-first, AI-driven application designed to simplify the id
 - **Monorepo Structure:**
     - `/backend`: Node.js/Express with TypeScript.
     - `/frontend`: React/Vite with TypeScript and Tailwind CSS v4.
-    - `/ai-service`: Python FastAPI for local Vision (Florence-2) and Embeddings (Sentence-Transformers).
-- **Database:** MongoDB (Containerized).
-- **Storage:** Host-mapped volumes for images at `./data/images`.
+    - `/ai-service`: Python FastAPI for local Vision (Florence-2) and Embeddings (Sentence-Transformers). Runs locally for Apple Silicon (MPS) acceleration.
+- **Database:** MongoDB (Containerized via Docker).
+- **Storage:** Local directory at `./data/images`.
 
 ## Building and Running
-### 1. Infrastructure (Database & AI Service)
+### 1. Infrastructure (Database)
 ```bash
 docker-compose up -d
+```
+### 2. AI Service (Python)
+```bash
+cd ai-service
+pip install -r requirements.txt
+python main.py
 ```
 *Note: First run will download model weights (~600MB total).*
 

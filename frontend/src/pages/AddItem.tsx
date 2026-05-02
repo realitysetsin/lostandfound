@@ -94,7 +94,7 @@ const AddItem = () => {
               </div>
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-100">
                 <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Item Category</p>
-                <p className="text-xl font-medium text-gray-900 capitalize">{result.model}</p>
+                <p className="text-xl font-medium text-gray-900 capitalize">{result.itemModel}</p>
               </div>
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-200">
                 <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Color & Description</p>

@@ -9,7 +9,7 @@ const StatusIndicator = () => {
   const checkHealth = async () => {
     // Check Backend
     try {
-      const res = await axios.get('http://localhost:3001/health', { timeout: 2000 });
+      const res = await axios.get('http://127.0.0.1:3001/health', { timeout: 2000 });
       setBackendUp(res.status === 200);
     } catch {
       setBackendUp(false);
@@ -17,7 +17,7 @@ const StatusIndicator = () => {
 
     // Check AI Service
     try {
-      const res = await axios.get('http://localhost:8000/health', { timeout: 2000 });
+      const res = await axios.get('http://127.0.0.1:8000/health', { timeout: 2000 });
       setAiUp(res.status === 200);
     } catch {
       setAiUp(false);

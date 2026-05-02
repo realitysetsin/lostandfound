@@ -8,3 +8,4 @@ pillow
 accelerate
 sentence-transformers
 scikit-learn
+timm

@@ -46,7 +46,7 @@ const AddItem = () => {
         {/* Upload Zone */}
         <div className="space-y-6">
           <div 
-            className={`border-3 border-dashed rounded-3xl p-12 flex flex-col items-center justify-center transition-all ${
+            className={`relative border-3 border-dashed rounded-3xl p-12 flex flex-col items-center justify-center transition-all ${
               preview ? 'border-blue-200 bg-blue-50' : 'border-gray-100 bg-gray-50 hover:bg-gray-100'
             }`}
           >
@@ -63,7 +63,7 @@ const AddItem = () => {
             )}
             <input 
               type="file" 
-              className="absolute inset-0 opacity-0 cursor-pointer" 
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
               onChange={handleFileChange}
               accept="image/*"
             />

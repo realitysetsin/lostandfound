@@ -12,7 +12,8 @@ class VisionAssistant:
         self.model = AutoModelForCausalLM.from_pretrained(
             model_id, 
             trust_remote_code=True, 
-            torch_dtype=self.torch_dtype
+            torch_dtype=self.torch_dtype,
+            attn_implementation="eager"
         ).to(self.device)
         self.processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
         print("Model loaded successfully.")

@@ -13,11 +13,11 @@
 - [x] Create API endpoints for `/analyze` (image), `/embed` (text), and `/match` (query).
 
 ## Phase 3: Backend Core (Node.js/TypeScript)
-- [ ] Setup Express server in `/backend`.
-- [ ] Implement image upload endpoint using `multer` or similar, saving to mapped volume.
-- [ ] Define MongoDB schema for `FoundItem` (metadata + image path).
-- [ ] Implement service layer to call AI service after upload.
-- [ ] Implement semantic search endpoint that delegates to AI service.
+- [x] Setup Express server in `/backend`.
+- [x] Implement image upload endpoint using `multer` or similar, saving to mapped volume.
+- [x] Define MongoDB schema for `FoundItem` (metadata + image path).
+- [x] Implement service layer to call AI service after upload.
+- [x] Implement semantic search endpoint that delegates to AI service.
 
 ## Phase 4: Frontend Development (React/Tailwind)
 - [ ] Setup React application with Tailwind CSS in `/frontend`.

@@ -26,7 +26,9 @@ class VisionAssistant:
             input_ids=inputs["input_ids"],
             pixel_values=inputs["pixel_values"],
             max_new_tokens=1024,
-            num_beams=3
+            num_beams=3,
+            do_sample=False,
+            use_cache=False
         )
         
         generated_text = self.processor.batch_decode(generated_ids, skip_special_tokens=False)[0]

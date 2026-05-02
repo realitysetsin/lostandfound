@@ -10,6 +10,7 @@ export interface IItem extends Document {
   createdAt: Date;
 }
 
+
 const ItemSchema: Schema = new Schema({
   brand: { type: String, default: 'Unknown' },
   itemModel: { type: String, default: 'Unknown' },
@@ -20,4 +21,6 @@ const ItemSchema: Schema = new Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
-export default mongoose.model<IItem>('Item', ItemSchema);
+// Explicitly export the model, avoiding internal property conflicts
+const Item = mongoose.model<IItem>('Item', ItemSchema);
+export default Item;

@@ -13,7 +13,7 @@ const Home = () => {
       <div className="flex flex-col items-center text-center max-w-3xl animate-in fade-in zoom-in duration-700">
         <div className="mb-10 inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-bold border border-blue-100 shadow-sm">
           <Zap size={14} className="fill-blue-600" />
-          <span>v1.0 Now Live - Powered by Florence-2</span>
+          <span>Powered by Florence-2</span>
         </div>
         
         <h1 className="text-6xl md:text-7xl font-black text-gray-900 mb-8 tracking-tight leading-[1.1]">
@@ -21,7 +21,7 @@ const Home = () => {
         </h1>
         
         <p className="text-xl text-gray-500 mb-12 leading-relaxed font-medium">
-          The world's first local-first, AI-driven school lost & found. 
+          A local-first, AI-driven school lost & found application. 
           Identify items instantly with vision analysis and find them with semantic search.
         </p>
 

@@ -26,7 +26,7 @@ function App() {
               <span className="text-sm font-bold tracking-tight">FoundIt Local</span>
             </div>
             <p className="text-gray-400 text-sm">
-              &copy; {new Date().getFullYear()} School Lost & Found Assistant. Entirely Local-First.
+              &copy; {new Date().getFullYear()} Charles Brooks
             </p>
           </div>
         </footer>

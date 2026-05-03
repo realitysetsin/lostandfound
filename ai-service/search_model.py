@@ -14,7 +14,7 @@ class SearchAssistant:
 
     def calculate_similarity(self, query_embedding, item_embeddings):
         """Calculates cosine similarity between a query and a list of items."""
-        if not item_embeddings:
+        if item_embeddings.numel() == 0:
             return []
         
         # item_embeddings should be a tensor of all stored item vectors

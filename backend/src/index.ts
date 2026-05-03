@@ -15,7 +15,7 @@ app.use(cors());
 app.use(express.json());
 
 // Serve images statically from the persistent volume
-app.use('/images', express.static(path.join(__dirname, '../../../data/images')));
+app.use('/images', express.static(path.join(__dirname, '../../data/images')));
 
 // API Routes
 app.use('/api/items', itemRoutes);
